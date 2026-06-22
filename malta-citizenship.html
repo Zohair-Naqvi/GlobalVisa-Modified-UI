@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Malta Citizenship — GlobalVisaFree</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:#1e2d4a;background:#fff;overflow-x:hidden;font-size:15px}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{display:block;max-width:100%;object-fit:cover}
+:root{
+  --navy:#0B1A35;--navy-mid:#122444;--navy-lite:#1a3360;
+  --gold:#C9A84C;--gold-lite:#e0c26e;
+  --slate:#8A9BB5;--bg:#EEF2F8;
+  --text:#1e2d4a;--muted:#5a6e8a;
+  --radius:12px;--radiuslg:20px;
+  --trans:.3s ease;
+}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background .4s,box-shadow .4s;background:transparent}
+.navbar.scrolled{background:var(--navy);box-shadow:0 4px 24px rgba(0,0,0,.25)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:0 auto;padding:0 28px;height:72px}
+.logo{display:flex;align-items:center;gap:6px;color:#fff;font-size:1.25rem;font-weight:700}
+.logo-g{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.logo em{font-style:italic;color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links>a,.dropdown>a{color:rgba(255,255,255,.82);font-size:.875rem;font-weight:500;padding:7px 13px;border-radius:7px;transition:var(--trans);cursor:pointer}
+.nav-links>a:hover,.dropdown>a:hover{color:#fff;background:rgba(255,255,255,.09)}
+.nav-cta{background:var(--gold)!important;color:var(--navy)!important;font-weight:600!important;padding:7px 18px!important;border-radius:7px!important}
+.nav-cta:hover{background:var(--gold-lite)!important}
+.dropdown{position:relative}
+.caret{font-size:.65rem;margin-left:2px}
+.dropdown-menu{position:absolute;top:calc(100% + 8px);left:0;background:var(--navy);min-width:190px;border-radius:var(--radius);box-shadow:0 20px 60px rgba(0,0,0,.25);border:1px solid rgba(201,168,76,.18);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .25s ease;z-index:100}
+.dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown-menu a{display:block;padding:11px 18px;color:rgba(255,255,255,.78);font-size:.84rem;transition:var(--trans)}
+.dropdown-menu a:hover{background:rgba(201,168,76,.1);color:var(--gold)}
+.dropdown-menu a.active-page{color:var(--gold);background:rgba(201,168,76,.08)}
+.lang-sw{display:flex;align-items:center;gap:3px;margin-left:6px;padding-left:10px;border-left:1px solid rgba(255,255,255,.15)}
+.lang-sw a{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.55);padding:3px 7px;border-radius:4px;transition:var(--trans)}
+.lang-sw a:hover,.lang-sw .active{color:#fff;background:rgba(255,255,255,.09)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:23px;height:2px;background:#fff;border-radius:2px;transition:var(--trans)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,26,53,.94) 0%,rgba(11,26,53,.62) 50%,rgba(11,26,53,.9) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:760px;padding:100px 24px 0}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5.5vw,4.8rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:22px}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.7);max-width:560px;margin:0 auto 38px;line-height:1.72}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 30px;border-radius:7px;font-size:.9rem;font-weight:600;cursor:pointer;border:none;transition:var(--trans);white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-lite);transform:translateY(-1px);box-shadow:0 4px 20px rgba(201,168,76,.32)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-lite)}
+.full-width{width:100%}
+
+/* BREADCRUMB */
+.breadcrumb-bar{background:var(--navy);padding:14px 0;border-bottom:1px solid rgba(201,168,76,.15)}
+.breadcrumb-bar .container{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--slate)}
+.breadcrumb-bar a{color:var(--slate);transition:var(--trans)}
+.breadcrumb-bar a:hover{color:var(--gold)}
+.breadcrumb-bar .sep{color:rgba(138,155,181,.4)}
+.breadcrumb-bar .current{color:var(--gold);font-weight:500}
+
+/* COMMON */
+.container{max-width:1160px;margin:0 auto;padding:0 28px}
+.section{padding:90px 0}
+.section-eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;line-height:1.2;color:var(--navy);margin-bottom:18px}
+.section-title-light{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;line-height:1.2;color:#fff;margin-bottom:18px}
+.section-sub{font-size:1rem;color:var(--muted);line-height:1.72}
+.center{text-align:center}
+
+/* INTRO */
+.intro{background:#fff}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.intro-img{border-radius:var(--radiuslg);overflow:hidden;height:460px}
+.intro-img img{width:100%;height:100%;object-fit:cover}
+.intro-text p{color:var(--muted);font-size:.97rem;line-height:1.78;margin-bottom:16px}
+.highlight-box{background:rgba(201,168,76,.08);border-left:3px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;padding:18px 22px;margin-top:28px}
+.highlight-box p{color:var(--navy);font-size:.9rem;font-weight:500;margin:0;line-height:1.65}
+
+/* KEY STATS */
+.key-stats{background:var(--navy);padding:70px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(201,168,76,.15);border-radius:var(--radiuslg);overflow:hidden}
+.stat-box{background:var(--navy);padding:36px 28px;text-align:center}
+.stat-box .val{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:6px}
+.stat-box .lbl{font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.stat-box .sub{font-size:.82rem;color:rgba(138,155,181,.7);margin-top:4px}
+
+/* BENEFITS */
+.benefits{background:var(--bg)}
+.benefits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:52px}
+.benefit-card{background:#fff;border-radius:var(--radiuslg);padding:36px 28px;box-shadow:0 2px 12px rgba(11,26,53,.06);border:1px solid rgba(11,26,53,.055);transition:transform .3s ease,box-shadow .3s ease;position:relative;overflow:hidden}
+.benefit-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.benefit-card:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(11,26,53,.12)}
+.benefit-card:hover::after{transform:scaleX(1)}
+.benefit-icon{font-size:2rem;margin-bottom:16px}
+.benefit-card h3{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:600;color:var(--navy);margin-bottom:10px}
+.benefit-card p{color:var(--muted);font-size:.9rem;line-height:1.7}
+
+/* INVESTMENT */
+.investment{
+  position:relative;
+  background:url("https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=1600&auto=format&fit=crop&q=80") center/cover no-repeat;
+  background-attachment:fixed;
+  overflow:hidden;
+}
+.investment::before{content:"";position:absolute;inset:0;background:rgba(11,26,53,.88);z-index:0}
+.investment .container{position:relative;z-index:1}
+.inv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.inv-card{background:rgba(255,255,255,.07);border:1px solid rgba(201,168,76,.2);border-radius:var(--radiuslg);padding:34px 28px;transition:background .3s ease,transform .3s ease}
+.inv-card:hover{background:rgba(255,255,255,.12);transform:translateY(-4px)}
+.inv-num{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);margin-bottom:10px}
+.inv-card h3{font-family:'Playfair Display',serif;font-size:1.12rem;font-weight:600;color:#fff;margin-bottom:10px}
+.inv-card p{color:rgba(255,255,255,.68);font-size:.9rem;line-height:1.7}
+
+/* PROGRAMME STAGES */
+.stages{background:var(--bg)}
+.stages-timeline{display:flex;flex-direction:column;gap:0;margin-top:52px;position:relative}
+.stages-timeline::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:2px;background:rgba(201,168,76,.2)}
+.stage-item{display:flex;gap:28px;align-items:flex-start;padding-bottom:40px;position:relative}
+.stage-item:last-child{padding-bottom:0}
+.stage-num{width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--navy);font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1}
+.stage-body{background:#fff;border-radius:var(--radiuslg);padding:28px 30px;flex:1;box-shadow:0 2px 12px rgba(11,26,53,.06);border:1px solid rgba(11,26,53,.055)}
+.stage-body h3{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:600;color:var(--navy);margin-bottom:10px}
+.stage-body p{color:var(--muted);font-size:.92rem;line-height:1.72}
+
+/* FAMILY */
+.family{background:#fff}
+.family-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:52px}
+.family-img{border-radius:var(--radiuslg);overflow:hidden;height:420px}
+.family-img img{width:100%;height:100%;object-fit:cover}
+.family-list{display:flex;flex-direction:column;gap:14px}
+.family-item{display:flex;align-items:center;gap:14px;background:var(--bg);border-radius:var(--radius);padding:18px 22px}
+.fi-icon{width:38px;height:38px;border-radius:50%;background:rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.family-item p{color:var(--muted);font-size:.9rem;line-height:1.6}
+.family-item strong{color:var(--navy);font-weight:600}
+
+/* CTA BANNER */
+.cta-banner{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-lite) 100%);padding:70px 24px;text-align:center}
+.cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);color:#fff;margin-bottom:14px}
+.cta-banner p{color:rgba(255,255,255,.68);font-size:1rem;max-width:540px;margin:0 auto 32px;line-height:1.7}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* CONTACT */
+.contact-sec{background:#fff;padding:90px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:76px;align-items:start}
+.contact-details{margin:0 0 28px;display:flex;flex-direction:column;gap:14px}
+.contact-details li{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.92rem}
+.ci-icon{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;background:rgba(201,168,76,.1);border-radius:50%;font-size:.9rem;flex-shrink:0}
+.contact-details a{color:var(--muted);transition:var(--trans)}
+.contact-details a:hover{color:var(--gold)}
+.contact-form-wrap{background:var(--bg);border-radius:var(--radiuslg);padding:38px}
+.contact-form-wrap h3{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--navy);margin-bottom:22px}
+.form-grp{margin-bottom:14px}
+.form-grp input,.form-grp textarea{width:100%;padding:12px 15px;border-radius:7px;border:1.5px solid #dde4ef;background:#fff;font-family:'Inter',sans-serif;font-size:.9rem;color:var(--text);outline:none;transition:var(--trans);resize:vertical}
+.form-grp input:focus,.form-grp textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.1)}
+.cf-ok{margin-top:10px;padding:9px 14px;border-radius:7px;font-size:.84rem;background:rgba(72,199,142,.1);color:#2b9b6b}
+.cf-err{margin-top:10px;padding:9px 14px;border-radius:7px;font-size:.84rem;background:rgba(241,70,104,.1);color:#c0335b}
+
+/* FOOTER */
+.footer{background:var(--navy);padding:62px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px;padding-bottom:44px}
+.footer-brand p{color:var(--slate);font-size:.88rem;margin-top:12px;max-width:290px;line-height:1.7}
+.footer h5{color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px}
+.footer-links ul{display:flex;flex-direction:column;gap:9px}
+.footer-links a,.footer-contact a,.footer-contact p{color:var(--slate);font-size:.88rem;transition:var(--trans);display:block;margin-bottom:6px}
+.footer-links a:hover,.footer-contact a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:18px 24px;text-align:center}
+.footer-bottom p{color:rgba(138,155,181,.5);font-size:.76rem}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(11,26,53,.72);backdrop-filter:blur(6px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:all .3s ease}
+.modal-overlay.active{opacity:1;visibility:visible}
+.modal{background:#fff;border-radius:var(--radiuslg);padding:44px;max-width:500px;width:100%;position:relative;transform:translateY(20px);transition:transform .3s ease;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-overlay.active .modal{transform:translateY(0)}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;font-size:1.15rem;color:var(--slate);cursor:pointer;transition:var(--trans)}
+.modal-close:hover{color:var(--navy)}
+.modal h3{font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--navy);margin-bottom:6px}
+.modal>p{color:var(--muted);margin-bottom:22px;font-size:.9rem}
+.modal input,.modal textarea{width:100%;padding:11px 15px;border:1.5px solid #dde4ef;border-radius:7px;font-family:'Inter',sans-serif;font-size:.9rem;color:var(--text);outline:none;margin-bottom:10px;transition:var(--trans);resize:vertical}
+.modal input:focus,.modal textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.1)}
+.mf-res{margin-top:8px;padding:9px 14px;border-radius:7px;font-size:.84rem}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.stats-grid{grid-template-columns:repeat(2,1fr)}.inv-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .intro-grid,.contact-grid,.footer-grid,.family-grid{grid-template-columns:1fr}
+  .benefits-grid,.inv-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .intro-img,.family-img{height:280px}
+  .stages-timeline::before{display:none}
+  .stage-item{flex-direction:column}
+  .hamburger{display:flex}
+  .nav-links{position:fixed;top:72px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;gap:0;padding:14px;transform:translateY(-100%);opacity:0;visibility:hidden;transition:all .35s ease;max-height:calc(100vh - 72px);overflow-y:auto}
+  .nav-links.open{transform:translateY(0);opacity:1;visibility:visible}
+  .dropdown-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;border-radius:0;background:rgba(0,0,0,.18);padding-left:14px}
+  .lang-sw{margin:10px 0 0;padding:10px 14px 0;border-left:none;border-top:1px solid rgba(255,255,255,.08)}
+}
+@media(max-width:480px){
+  .hero-actions,.cta-actions{flex-direction:column;align-items:stretch}
+  .stats-grid{grid-template-columns:1fr}
+  .modal{padding:28px 20px}
+}
+.family-img{
+  position:relative;
+  z-index:1;
+}
+
+.family-img img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-g">G</span>
+      <span>lobal<em>Visa</em>Free</span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <a href="#">Residency <span class="caret">▾</span></a>
+        <div class="dropdown-menu">
+          <a href="austria-residency.html">Austria Residency</a>
+          <a href="malta-residency.html">Malta Residency</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#">Passport <span class="caret">▾</span></a>
+        <div class="dropdown-menu">
+          <a href="malta-citizenship.html" class="active-page">Malta Citizenship</a>
+        </div>
+      </div>
+      <a href="https://globalvisafree.com/about-us/" target="_blank">About Us</a>
+      <a href="https://globalvisafree.com/blog/" target="_blank">Blog</a>
+      <a href="#contact" class="nav-cta">Contact Us</a>
+      <div class="lang-sw">
+        <a href="#" class="active">EN</a>
+        <a href="https://globalvisafree.com/ch/malta-citizenship2/">中文</a>
+      </div>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=1600&auto=format&fit=crop&q=80" alt="Malta architecture"/>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">European Citizenship by Investment</p>
+    <h1 class="hero-title">Malta<br/><em>Citizenship</em></h1>
+    <p class="hero-sub">Become a Maltese citizen and unlock mobility rights across the European Union — plus visa-free access to over 186 countries worldwide — for you and four generations of your family.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-gold" id="hero-cta">Get Free Consultation</a>
+      <a href="#investment" class="btn btn-ghost">View Requirements</a>
+    </div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href="index.html">Home</a>
+    <span class="sep">›</span>
+    <span>Passport</span>
+    <span class="sep">›</span>
+    <span class="current">Malta Citizenship</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro section" id="about">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-img reveal">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop&q=80" alt="Malta harbour at sunset"/>
+      </div>
+      <div class="intro-text reveal">
+        <p class="section-eyebrow">Welcome to Malta</p>
+        <h2 class="section-title">Malta Citizenship<br/>by Direct Investment</h2>
+        <p>Malta is located at the centre of the Mediterranean — an island paradise with a warm climate, 300 days of sunshine per year, stunning beaches, and remarkable historical sites. Famous for its 7,000 years of history, three UNESCO World Heritage Sites, and a cosmopolitan Mediterranean lifestyle.</p>
+        <p>A booming economy with high GDP and record low unemployment, recognised for its pro-business attitude, modest costs of doing business, and low taxation. Malta is home to many international firms and entrepreneurial talent — a business hub for banking, Fintech, and the iGaming industry.</p>
+        <div class="highlight-box">
+          <p>📋 Legal Basis: L.N. 437 of 2020 — Maltese Citizenship Act. The programme confers Maltese citizenship and full EU rights to the main applicant and up to four generations of family members.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY STATS -->
+<section class="key-stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="val">€600K</div>
+        <div class="lbl">Min. Contribution</div>
+        <div class="sub">36-month residence route</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">186+</div>
+        <div class="lbl">Visa-Free</div>
+        <div class="sub">Countries accessible</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">4 Gen</div>
+        <div class="lbl">Family Coverage</div>
+        <div class="sub">Included in one application</div>
+      </div>
+      <div class="stat-box">
+        <div class="val">EU</div>
+        <div class="lbl">Citizenship</div>
+        <div class="sub">Full European rights</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits section">
+  <div class="container">
+    <p class="section-eyebrow center">What You Gain</p>
+    <h2 class="section-title center">Benefits of Malta<br/>Citizenship by Investment</h2>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🇪🇺</div>
+        <h3>Full EU Citizenship</h3>
+        <p>Obtain citizenship from a European Union member state — granting you the right to live, work, and study anywhere across all 27 EU member countries.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🌍</div>
+        <h3>186+ Visa-Free Destinations</h3>
+        <p>Enjoy visa-free or visa-on-arrival access to over 186 countries worldwide, including the United States, United Kingdom, Canada, and all of Europe.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🏠</div>
+        <h3>Residence Permit First</h3>
+        <p>The process begins with a residence permit granting Schengen zone visa-free access — issued well before the citizenship application is finalised.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">👨‍👩‍👧‍👦</div>
+        <h3>Four Generations of Family</h3>
+        <p>Your spouse, children (with no age limit if unmarried and financially dependent), parents, and grandparents of both applicant and spouse are all covered.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section class="investment section" id="investment">
+  <div class="container">
+    <p class="section-eyebrow center" style="color:var(--gold)">Programme Investment</p>
+    <h2 class="section-title-light center">Investment<br/>Requirements</h2>
+    <div class="inv-grid">
+      <div class="inv-card reveal">
+        <div class="inv-num">01</div>
+        <h3>Direct Contribution</h3>
+        <p>For 36-month residency: a contribution of €600,000. For 12-month residency (accelerated route): a contribution of €750,000. Paid directly to the Government of Malta.</p>
+      </div>
+      <div class="inv-card reveal">
+        <div class="inv-num">02</div>
+        <h3>Property</h3>
+        <p>Purchase a property at a minimum value of €700,000 (held for a minimum of 5 years), or lease a property for a minimum annual rent of €16,000.</p>
+      </div>
+      <div class="inv-card reveal">
+        <div class="inv-num">03</div>
+        <h3>Philanthropy Donation</h3>
+        <p>A mandatory donation of €10,000 to a recognised Maltese philanthropic, cultural, sport, scientific, animal welfare, or artistic non-governmental organisation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME STAGES -->
+<section class="stages section" id="stages">
+  <div class="container">
+    <p class="section-eyebrow center">Step by Step</p>
+    <h2 class="section-title center">Programme Stages</h2>
+    <div class="stages-timeline" style="margin-top:52px">
+      <div class="stage-item reveal">
+        <div class="stage-num">1</div>
+        <div class="stage-body">
+          <h3>Stage One — Residence</h3>
+          <p>The main applicant and all dependants receive a temporary residence permit valid for 36 months. A residence application must be filed and biometrics taken in Malta. Biometrics are mandatory for all applicants over 2 years of age. The filing must include a 36-month rental contract (or property purchase deed) and medical insurance. The permit is typically processed within 15 days of application.</p>
+        </div>
+      </div>
+      <div class="stage-item reveal">
+        <div class="stage-num">2</div>
+        <div class="stage-body">
+          <h3>Stage Two — Eligibility</h3>
+          <p>An application for eligibility can be submitted once the residency card is issued, or within 12 months of its issuance. The authority conducts an in-depth review of the case involving rigorous 4-tier due diligence checks. If approved, a "Letter of Approval for Eligibility" is issued.</p>
+        </div>
+      </div>
+      <div class="stage-item reveal">
+        <div class="stage-num">3</div>
+        <div class="stage-body">
+          <h3>Stage Three — Citizenship</h3>
+          <p>The citizenship application is submitted once the required 12 or 36-month residence period has elapsed. The authority updates the due diligence checks. If the applicant's background meets programme requirements, a "Letter of Approval in Principle" is issued, paving the way to Maltese citizenship.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILY COVERAGE -->
+<section class="family section">
+  <div class="container">
+    <p class="section-eyebrow center">Family Inclusion</p>
+    <h2 class="section-title center">Four Generations<br/>Under One Application</h2>
+    <div class="family-grid">
+      <div class="family-img reveal">
+        <img src="https://plus.unsplash.com/premium_photo-1661475916373-5aaaeb4a5393?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Family together"/>
+      </div>
+      <div class="family-list">
+        <div class="family-item reveal">
+          <div class="fi-icon">💑</div>
+          <p><strong>Spouse or Permanent Partner</strong> — included at the time of application with the same rights as the main applicant.</p>
+        </div>
+        <div class="family-item reveal">
+          <div class="fi-icon">👧</div>
+          <p><strong>Minor Children</strong> — all minor children of the main applicant and spouse qualify automatically.</p>
+        </div>
+        <div class="family-item reveal">
+          <div class="fi-icon">🎓</div>
+          <p><strong>Adult Children (up to age 29)</strong> — unmarried and financially dependent adult children are included up to the age of 29.</p>
+        </div>
+        <div class="family-item reveal">
+          <div class="fi-icon">👴</div>
+          <p><strong>Parents & Grandparents</strong> — ascendants of both the main applicant and their spouse or permanent partner are eligible dependants.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Ready to Become a Maltese Citizen?</h2>
+    <p>Our international team will guide you through every step of the Malta Citizenship by Investment programme — from eligibility assessment to your naturalisation certificate.</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn btn-gold">Get a Free Consultation</a>
+      <a href="index.html" class="btn btn-ghost">← Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-eyebrow">Get In Touch</p>
+        <h2 class="section-title">We Give You<br/>Full Support</h2>
+        <p style="color:var(--muted);font-size:.95rem;line-height:1.72;margin-bottom:24px">Have questions about Malta Citizenship by Investment? Our specialists are ready to provide a personalised eligibility assessment and guide you every step of the way.</p>
+        <ul class="contact-details">
+          <li><span class="ci-icon">📍</span><span>Cobenzlgasse 23, 1190 Vienna</span></li>
+          <li><span class="ci-icon">📞</span><a href="tel:+436767128869">+43 676 712 8869</a></li>
+          <li><span class="ci-icon">✉️</span><a href="mailto:admin@globalvisafree.com">admin@globalvisafree.com</a></li>
+        </ul>
+      </div>
+      <div class="contact-form-wrap">
+        <h3>Send Us a Message</h3>
+        <form id="cf" novalidate>
+          <div class="form-grp"><input type="text" id="cf-name" placeholder="Your Name" required/></div>
+          <div class="form-grp"><input type="email" id="cf-email" placeholder="Your Email" required/></div>
+          <div class="form-grp"><input type="text" id="cf-subject" placeholder="Subject" required/></div>
+          <div class="form-grp"><textarea id="cf-message" rows="5" placeholder="Your Message about Malta Citizenship..." required></textarea></div>
+          <button type="submit" class="btn btn-gold full-width">Send Message</button>
+          <div class="cf-ok" id="cf-ok" style="display:none">✅ Thank you! We'll be in touch soon.</div>
+          <div class="cf-err" id="cf-err" style="display:none">⚠️ Please fill in all required fields.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-g">G</span><span>lobal<em>Visa</em>Free</span></a>
+        <p>Discover the freedom of mobility. We help you obtain long-stay visas, residence, and citizenship in Europe.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="austria-residency.html">Austria Residency</a></li>
+          <li><a href="malta-residency.html">Malta Residency</a></li>
+          <li><a href="malta-citizenship.html">Malta Citizenship</a></li>
+          <li><a href="https://globalvisafree.com/about-us/" target="_blank">About Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h5>Contact</h5>
+        <p>Cobenzlgasse 23, 1190 Vienna</p>
+        <a href="tel:+436767128869">+43 676 712 8869</a>
+        <a href="mailto:admin@globalvisafree.com">admin@globalvisafree.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 Global Visa-Free. All rights reserved.</p></div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    <h3>Get a Free Consultation</h3>
+    <p>Fill in your details and we'll get back to you within 24 hours.</p>
+    <form id="mf" novalidate>
+      <input type="text" placeholder="Your Name" id="mf-name" required/>
+      <input type="email" placeholder="Your Email" id="mf-email" required/>
+      <input type="text" placeholder="Subject" id="mf-subject"/>
+      <textarea rows="4" placeholder="Your Message" id="mf-msg" required></textarea>
+      <button type="submit" class="btn btn-gold full-width">Send Away!</button>
+      <div class="mf-res" id="mf-res" style="display:none"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const navbar=document.getElementById('navbar');
+  const burger=document.getElementById('hamburger');
+  const navLinks=document.getElementById('nav-links');
+
+  window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>60);});
+
+  burger.addEventListener('click',()=>{
+    const open=navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open);
+    const sp=burger.querySelectorAll('span');
+    if(open){sp[0].style.transform='rotate(45deg) translate(5px,5px)';sp[1].style.opacity='0';sp[2].style.transform='rotate(-45deg) translate(5px,-5px)';}
+    else sp.forEach(s=>{s.style.transform='';s.style.opacity='';});
+  });
+
+  navLinks.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{
+    navLinks.classList.remove('open');
+    burger.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity='';});
+  }));
+
+  // Scroll reveal
+  const reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const sibs=Array.from(e.target.parentElement.querySelectorAll('.reveal'));
+          setTimeout(()=>e.target.classList.add('visible'),sibs.indexOf(e.target)*80);
+          obs.unobserve(e.target);
+        }
+      });
+    },{threshold:.12});
+    reveals.forEach(r=>obs.observe(r));
+  } else reveals.forEach(r=>r.classList.add('visible'));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',function(e){
+      const t=document.querySelector(this.getAttribute('href'));
+      if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});}
+    });
+  });
+
+  // Modal
+  const overlay=document.getElementById('modal-overlay');
+  const mClose=document.getElementById('modal-close');
+  const mfRes=document.getElementById('mf-res');
+  function openModal(){overlay.classList.add('active');document.body.style.overflow='hidden';document.getElementById('mf-name').focus();}
+  function closeModal(){overlay.classList.remove('active');document.body.style.overflow='';}
+  document.getElementById('hero-cta').addEventListener('click',e=>{e.preventDefault();openModal();});
+  mClose.addEventListener('click',closeModal);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+  document.getElementById('mf').addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=document.getElementById('mf-name').value.trim();
+    const em=document.getElementById('mf-email').value.trim();
+    const msg=document.getElementById('mf-msg').value.trim();
+    if(!n||!em||!msg){mfRes.textContent='⚠️ Please fill in all required fields.';mfRes.style.background='rgba(241,70,104,.12)';mfRes.style.color='#c0335b';mfRes.style.display='block';return;}
+    mfRes.textContent="✅ Message sent! We'll contact you soon.";mfRes.style.background='rgba(72,199,142,.12)';mfRes.style.color='#2b9b6b';mfRes.style.display='block';
+    document.getElementById('mf').reset();setTimeout(closeModal,2500);
+  });
+
+  // Contact form
+  document.getElementById('cf').addEventListener('submit',e=>{
+    e.preventDefault();
+    const ok=document.getElementById('cf-ok'),err=document.getElementById('cf-err');
+    ok.style.display='none';err.style.display='none';
+    const n=document.getElementById('cf-name').value.trim();
+    const em=document.getElementById('cf-email').value.trim();
+    const s=document.getElementById('cf-subject').value.trim();
+    const m=document.getElementById('cf-message').value.trim();
+    if(!n||!em||!s||!m){err.style.display='block';return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='⚠️ Please enter a valid email.';err.style.display='block';return;}
+    ok.style.display='block';document.getElementById('cf').reset();
+  });
+});
+</script>
+</body>
+</html>
